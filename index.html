@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencraft — Rédaction professionnelle par IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0e0c; --paper: #f5f2ec; --cream: #ede9e0;
+    --accent: #c8501a; --muted: #7a7568; --border: #d4cfc4;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--paper); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: var(--paper); border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); font-style: italic; }
+  .nav-cta {
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 0.5rem 1.3rem; font-family: var(--font-body); font-size: 0.85rem;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.04em;
+    transition: background 0.2s; text-decoration: none; border-radius: 2px;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  .hero { padding: 6rem 3rem 3.5rem; max-width: 700px; }
+  .hero-tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+  }
+  h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub { font-size: 1rem; color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none;
+    padding: 0.75rem 2rem; font-family: var(--font-body); font-size: 0.9rem;
+    font-weight: 500; cursor: pointer; border-radius: 2px; transition: opacity 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    background: transparent; color: var(--ink); border: 1px solid var(--border);
+    padding: 0.75rem 2rem; font-family: var(--font-body); font-size: 0.9rem;
+    font-weight: 400; cursor: pointer; border-radius: 2px; transition: border-color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: var(--font-display); font-size: 2rem; letter-spacing: -0.04em; line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  .section { padding: 4rem 3rem; border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 2rem; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .service-card { background: var(--paper); padding: 1.6rem; transition: background 0.2s; }
+  .service-card:hover { background: var(--cream); }
+  .service-icon { font-size: 1.2rem; margin-bottom: 0.7rem; }
+  .service-name { font-family: var(--font-display); font-size: 1rem; margin-bottom: 0.4rem; }
+  .service-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+  .pricing-section { padding: 4rem 3rem; border-top: 1px solid var(--border); background: var(--ink); color: var(--paper); }
+  .pricing-section .section-label { color: #c8501a; }
+  .pricing-section .section-title { color: var(--paper); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 0.5rem; }
+  .pricing-card { border: 1px solid rgba(255,255,255,0.12); padding: 1.6rem; border-radius: 4px; position: relative; transition: border-color 0.2s; }
+  .pricing-card:hover { border-color: rgba(255,255,255,0.3); }
+  .pricing-card.featured { border-color: var(--accent); background: rgba(200,80,26,0.08); }
+  .featured-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+  .plan-name { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,242,236,0.5); margin-bottom: 0.6rem; }
+  .plan-price { font-family: var(--font-display); font-size: 2.6rem; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.3rem; }
+  .plan-price sup { font-size: 1rem; vertical-align: super; }
+  .plan-desc { font-size: 0.8rem; color: rgba(245,242,236,0.5); margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .plan-features li { font-size: 0.85rem; display: flex; align-items: flex-start; gap: 8px; color: rgba(245,242,236,0.85); }
+  .plan-features li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+  .btn-plan { width: 100%; padding: 0.65rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; border-radius: 2px; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--paper); }
+  .btn-plan:hover { background: rgba(255,255,255,0.08); }
+  .btn-plan.featured-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-plan.featured-btn:hover { opacity: 0.88; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 0.5rem; }
+  .step-num { font-family: var(--font-display); font-size: 3rem; color: var(--border); line-height: 1; margin-bottom: 0.6rem; letter-spacing: -0.04em; }
+  .step-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  .cta-footer { padding: 3.5rem 3rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; background: var(--cream); }
+  .cta-footer-title { font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.03em; line-height: 1.2; }
+  .cta-footer-title em { color: var(--accent); font-style: italic; }
+
+  footer { padding: 1.2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag    { animation: fadeUp 0.5s ease both; }
+  h1           { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-buttons { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats  { animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.2rem; }
+    .hero { padding: 5rem 1.5rem 2.5rem; }
+    .section, .pricing-section, .cta-footer { padding: 3rem 1.5rem; }
+    .services-grid, .pricing-grid, .steps { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Pen<span>craft</span></div>
+  <a href="/cdn-cgi/l/email-protection#2a4945445e4b495e6a5a4f4449584b4c5e044c58" class="nav-cta">Me contacter</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Rédaction professionnelle par IA</div>
+  <h1>Tes textes,<br><em>livrés en 24h.</em><br>Sans effort.</h1>
+  <p class="hero-sub">Posts LinkedIn, fiches produits, emails clients — je m'occupe de tout pour que tu te concentres sur ce qui compte vraiment.</p>
+  <div class="hero-buttons">
+    <a href="#tarifs" class="btn-primary">Voir les tarifs</a>
+    <a href="#services" class="btn-secondary">Les services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">24h</div><div class="stat-label">Délai garanti</div></div>
+    <div class="stat-item"><div class="stat-num">5×</div><div class="stat-label">Plus rapide</div></div>
+    <div class="stat-item"><div class="stat-num">0€</div><div class="stat-label">Pour démarrer</div></div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-label">Ce que je fais</div>
+  <div class="section-title">Des mots qui travaillent <em style="font-family:var(--font-display);font-style:italic;color:var(--accent);">pour toi</em></div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">✦</div><div class="service-name">Posts LinkedIn & réseaux</div><div class="service-desc">Des publications engageantes qui reflètent ta voix et génèrent des interactions.</div></div>
+    <div class="service-card"><div class="service-icon">◈</div><div class="service-name">Fiches produits e-commerce</div><div class="service-desc">Descriptions qui vendent, SEO intégré, ton adapté à ta cible.</div></div>
+    <div class="service-card"><div class="service-icon">◇</div><div class="service-name">Emails & newsletters</div><div class="service-desc">Relances clients, propositions commerciales, newsletters qu'on lit vraiment.</div></div>
+    <div class="service-card"><div class="service-icon">▣</div><div class="service-name">Page de présentation</div><div class="service-desc">Ta bio ou page de services réécrite pour convaincre en quelques secondes.</div></div>
+    <div class="service-card"><div class="service-icon">◉</div><div class="service-name">Scripts vidéo / podcast</div><div class="service-desc">Scripts clairs et naturels pour tes contenus YouTube ou podcasts.</div></div>
+    <div class="service-card"><div class="service-icon">⊕</div><div class="service-name">Sur mesure</div><div class="service-desc">Un besoin spécifique ? Discutons-en — je m'adapte à ton secteur et tes objectifs.</div></div>
+  </div>
+</section>
+
+<section class="pricing-section" id="tarifs">
+  <div class="section-label">Tarifs</div>
+  <div class="section-title">Simple, transparent,<br>sans surprise.</div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Démarrage</div>
+      <div class="plan-price"><sup>€</sup>10<span style="font-size:1rem;opacity:0.5"> – 20</span></div>
+      <div class="plan-desc">Par contenu unitaire</div>
+      <ul class="plan-features">
+        <li>1 post LinkedIn ou Instagram</li>
+        <li>1 email professionnel</li>
+        <li>Livraison en 24h</li>
+        <li>1 révision incluse</li>
+      </ul>
+      <a href="/cdn-cgi/l/email-protection#accfc3c2d8cdcfd8ecdcc9c2cfdecdcad882cade93dfd9cec6c9cfd891efc3c1c1cdc2c8c98ce86f05c1cddedecdcbc9" class="btn-plan" style="display:block;text-align:center;text-decoration:none;">Commencer</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Le plus populaire</div>
+      <div class="plan-name">Pack Pro</div>
+      <div class="plan-price"><sup>€</sup>50<span style="font-size:1rem;opacity:0.5"> – 80</span></div>
+      <div class="plan-desc">Pack 5 contenus</div>
+      <ul class="plan-features">
+        <li>5 fiches produits ou posts</li>
+        <li>Recherche SEO incluse</li>
+        <li>Ton personnalisé à ta marque</li>
+        <li>Livraison en 48h</li>
+        <li>2 révisions incluses</li>
+      </ul>
+      <a href="/cdn-cgi/l/email-protection#60030f0e140103142010050e03120106144e06125f1315020a0503145d230f0d0d010e0405403001030b4030120f" class="btn-plan featured-btn" style="display:block;text-align:center;text-decoration:none;">Choisir ce pack</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Page Complète</div>
+      <div class="plan-price"><sup>€</sup>80<span style="font-size:1rem;opacity:0.5"> – 150</span></div>
+      <div class="plan-desc">Par page longue</div>
+      <ul class="plan-features">
+        <li>Page de présentation / services</li>
+        <li>Page "À propos" complète</li>
+        <li>Script vidéo (5-10 min)</li>
+        <li>Livraison en 72h</li>
+        <li>3 révisions incluses</li>
+      </ul>
+      <a href="/cdn-cgi/l/email-protection#cba8a4a5bfaaa8bf8bbbaea5a8b9aaadbfe5adb9f4b8bea9a1aea8bff688a4a6a6aaa5afaeeb9baaacaeeb88a4a6bba70863bfae" class="btn-plan" style="display:block;text-align:center;text-decoration:none;">Choisir ce plan</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-label">Comment ça marche</div>
+  <div class="section-title">En 4 étapes, ton contenu est prêt.</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Tu décris ton besoin</div><div class="step-desc">Un message suffit : ce que tu veux, pour qui, dans quel style. 5 min max.</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Je rédige</div><div class="step-desc">Un contenu pro, adapté à ton ton et ta cible, livré en moins de 24h.</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Tu valides</div><div class="step-desc">Tu relis, tu demandes des ajustements. Les révisions sont incluses.</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Tu publies</div><div class="step-desc">Copier-coller, c'est parti.</div></div>
+  </div>
+</section>
+
+<div class="cta-footer">
+  <div class="cta-footer-title">Prêt à déléguer<br>ta <em>rédaction</em> ?</div>
+  <a href="/cdn-cgi/l/email-protection#86e5e9e8f2e7e5f2c6f6e3e8e5f4e7e0f2a8e0f4" class="btn-primary" style="font-size:0.9rem;padding:0.9rem
